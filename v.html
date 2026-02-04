@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #ffd6e0, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.93);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+    z-index: 5;
+}
+
+h1 {
+    color: #ff2f68;
+    font-size: 34px;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 15px 38px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff2f68;
+    color: white;
+    margin-right: 20px;
+}
+
+#noBtn {
+    background: #aaa;
+    color: white;
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.popup-box {
+    background: white;
+    padding: 45px;
+    border-radius: 30px;
+    text-align: center;
+    color: #ff2f68;
+    font-size: 26px;
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.6); }
+    to { transform: scale(1); }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    animation: fall linear infinite;
+    opacity: 0.85;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) scale(0.5); }
+    100% { transform: translateY(110vh) scale(1.4); }
+}
+
+/* Love text */
+.love-text {
+    position: fixed;
+    top: 15%;
+    width: 100%;
+    text-align: center;
+    font-size: 60px;
+    color: #ff2f68;
+    text-shadow: 0 0 15px pink;
+    animation: glow 2s ease-in-out infinite alternate;
+    z-index: 15;
+    display: none;
+}
+
+@keyframes glow {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.1); opacity: 1; }
+}
+
+/* Birds */
+.bird {
+    position: absolute;
+    font-size: 32px;
+    animation: fly 10s linear infinite;
+}
+
+@keyframes fly {
+    from { left: -10%; top: 20%; }
+    to { left: 110%; top: 10%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="love-text" id="loveText">LOVE U AZHAR 💖💋</div>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💘</h1>
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 💔</button>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-box">
+        Yaaah..... azhar you are booked for my forever Valentine Day 💕<br><br>
+        my love.... 💖💋💖
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const popup = document.getElementById("popup");
+const loveText = document.getElementById("loveText");
+
+const noMessages = [
+    "No option to say no 😜",
+    "No no chance 😏",
+    "Still trying? 😆",
+    "Love wins 💖",
+    "Impossible 😌"
+];
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    noBtn.innerText = noMessages[Math.floor(Math.random() * noMessages.length)];
+});
+
+yesBtn.addEventListener("click", () => {
+    popup.style.display = "flex";
+    loveText.style.display = "block";
+    startHeartRain();
+});
+
+popup.addEventListener("click", () => popup.style.display = "none");
+
+/* HEART RAIN NONSTOP */
+function startHeartRain() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = Math.random() > 0.5 ? "💖" : "💋";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 30 + 20 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 120);
+}
+
+/* AZHAR hearts floating */
+setInterval(() => {
+    const nameHeart = document.createElement("div");
+    nameHeart.className = "heart";
+    nameHeart.innerHTML = "💖 AZHAR 💖";
+    nameHeart.style.left = Math.random() * 100 + "vw";
+    nameHeart.style.fontSize = "22px";
+    nameHeart.style.animationDuration = "7s";
+    document.body.appendChild(nameHeart);
+    setTimeout(() => nameHeart.remove(), 7000);
+}, 1000);
+
+/* Birds */
+setInterval(() => {
+    const bird = document.createElement("div");
+    bird.className = "bird";
+    bird.innerHTML = "🕊️";
+    bird.style.top = Math.random() * 40 + "vh";
+    document.body.appendChild(bird);
+    setTimeout(() => bird.remove(), 10000);
+}, 4000);
+</script>
+
+</body>
+</html>
+
